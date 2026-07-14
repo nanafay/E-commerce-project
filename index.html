@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>sneakers website</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montenegrin+Gothic+One&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&family=Yuyu&display=swap" rel="stylesheet">
+        <style>
+            *{
+                margin: 0px;
+                padding: 0px;
+                box-sizing: border-box;
+            }
+
+            body{
+                background-color: white;
+                font-family: "Montserrat", sans-serif;
+            }
+
+            .nav-bar{
+                background-color: white;
+                max-height: 9vh;
+                border-radius: 5px;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .nav-bar ul{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 5px 20px;
+                list-style: none;
+            }
+
+            .nav-bar img{
+                width: 30px;
+                height: 30px;
+            }
+
+            .nav-bar h1{
+                margin-right: 40px;
+                font-family: "Sora", sans-serif;
+                font-weight: 700;
+            }
+            
+            .nav-bar a{
+                text-decoration: none;
+                color: grey;
+                padding: 10px;
+            }
+
+            .nav-bar a:hover{
+                color: black;
+            }
+
+            .cart-icon{
+                position: relative;
+                cursor: pointer;
+            }
+
+            #cartCount{
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                background: red;
+                color: white;
+                font-size: 12px;
+                padding: 2px 6px;
+                border-radius: 50%;
+            }
+
+            .head{
+                font-size: 40px;
+                font-family: "Montserrat", sans-serif;
+                font-weight: 700;
+                margin-bottom: 50px;
+            }
+
+            .head-p{
+                font-weight: bold;
+                margin-top: 10px;
+            }
+
+            .products{
+               margin-top: 50px;
+               display:grid;
+               grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+               gap:30px;
+            }
+
+            .card{
+               background:#fff;
+               border-radius:18px;
+               padding-bottom: 15px;
+               box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            }
+
+            .image-box{
+                background:#f4f4f4;
+                border-radius:18px;
+                padding:30px;
+            }  
+
+            .main-box{
+                background-color: rgb(237, 237, 237);
+                padding: 30px;
+                border-radius: 20px;
+                margin-top: 50px;
+            }
+
+            .card img{
+                width:100%;
+                height:180px;
+                object-fit:contain;
+            }
+
+            .card h3{
+                margin-top:20px;
+                margin-left: 10px;
+                font-size:22px;
+            }
+
+            .price{
+                margin-top:15px;
+                margin-left: 10px;
+                display:flex;
+                align-items:center;
+                gap:15px;
+            }
+
+            .price span{
+                font-size: 20px;
+                font-weight:bold;
+            }
+
+            .discount{
+                background:#ffd7d7;
+                color:red;
+                padding:8px 10px;
+                border-radius:10px;
+                font-weight:600;
+                font-size: 12px;
+            }
+
+            .add-btn{
+                margin: 15px 10px 0 10px;
+                width: calc(100% - 20px);
+                border:none;
+                background:red;
+                color:#fff;
+                padding:12px;
+                border-radius:12px;
+                font-size:16px;
+                cursor:pointer;
+                transition: 0.2s;
+            }
+
+            .add-btn:hover{
+                background: #c20000;
+            }
+
+        
+            .cart-sidebar{
+                position: fixed;
+                top: 0;
+                right: -400px;
+                width: 350px;
+                height: 100vh;
+                background: white;
+                box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+                transition: 0.5s;
+                z-index: 200;
+                padding: 20px;
+                overflow-y: auto;
+            }
+
+            .cart-sidebar.active{
+                right: 0;
+            }
+
+            .cart-header{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 10px;
+            }
+
+            .close-cart{
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .cart-item{
+                display: flex;
+                gap: 10px;
+                margin-bottom: 15px;
+                padding-bottom: 15px;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .cart-item img{
+                width: 60px;
+                height: 60px;
+                object-fit: contain;
+                background: #f4f4f4;
+                border-radius: 8px;
+            }
+
+            .cart-item-info{
+                flex: 1;
+            }
+
+            .cart-item-info h4{
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+
+            .cart-item-info p{
+                font-weight: bold;
+            }
+
+            .remove-item{
+                background: #ffdddd;
+                color: red;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 12px;
+            }
+
+            .cart-total{
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 2px solid #000;
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            .checkout{
+                display: none;
+                background-color: rgb(234, 234, 234);
+                width: 13%;
+                height: 35vh;
+                border-radius: 20px;
+                font-size: 15px;
+                border: double;
+                text-align: center;
+            }
+
+            .checkout-btn{
+                width: 100%;
+                background: black;
+                color: white;
+                border: none;
+                padding: 15px;
+                border-radius: 12px;
+                font-size: 18px;
+                margin-top: 15px;
+                cursor: pointer;
+            }
+
+            .overlay{
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.4);
+                display: none;
+                z-index: 150;
+            }
+
+            .overlay.active{
+                display: block;
+            }
+
+            @media(max-width:900px){
+                .cart-sidebar{
+                    width: 100%;
+                    right: -100%;
+                }
+
+              .checkout{
+                display: none;
+                background-color: rgb(234, 234, 234);
+                width: 13%;
+                height: 35vh;
+                border-radius: 20px;
+                font-size: 15px;
+                border: double;
+                text-align: center;
+            }
+
+                .heading{
+                    display: none;
+                }
+
+                .nav-bar a{
+                    font-size: 15px;
+                }
+                .head{
+                    font-size: 30px;
+                    margin-bottom: 35px;
+                }
+            }
+            
+        </style>
+    </head>
+    <body>
+
+       <nav class="nav-bar">
+            <ul>
+                <h1 class="heading">sneakers</h1>  
+               <a href="index.html"><p>Collections</p></a>
+               <a href="about.html"><p>About</p></a>
+               <a href="contact.html"><p>Contact</p></a>
+               <a class="cart-icon" onclick="toggleCart()">
+                    <img src="cart.svg">
+                    <span id="cartCount">0</span>
+               </a>
+               <a href="#"><img src="circle.svg"></a>
+            </ul>
+        </nav>
+        <hr>
+
+        <div class="overlay" onclick="toggleCart()"></div>
+
+        <!-- Cart-->
+
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems">
+                <p>Cart is empty</p>
+            </div>
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+
+        <div class="checkout">
+            <h1>Thanks<br>for<br>shopping<br>with us</h1>
+        </div>
+
+        <!---main box-->
+
+
+        <div class="main-box">
+            <h1 class="head">Sneaker's Collection</h1>
+            <p class="head-p">Explore our latest sneakers</p>
+
+            <!-- Products -->
+            <div class="products">
+
+
+                <!---row 1-->
+
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Air Max">
+                    </div>
+                    <h3>Air Max</h3>
+                    <div class="price">
+                        <span>$125.00</span>
+                        <div class="discount">%50</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Air Max', 125, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600" alt="Nike Court Vision">
+                    </div>
+                    <h3>Nike Court Vision</h3>
+                    <div class="price">
+                        <span>$98.00</span>
+                        <div class="discount">%30</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Court Vision', 98, 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600" alt="React Infinity Run">
+                    </div>
+                    <h3>React Infinity Run</h3>
+                    <div class="price">
+                        <span>$150.00</span>
+                        <div class="discount">%30</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('React Infinity Run', 150, 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600" alt="Nike Air Force 1">
+                    </div>
+                    <h3>Nike Air Force 1 '07</h3>
+                    <div class="price">
+                        <span>$110.00</span>
+                        <div class="discount">%30</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Air Force 1', 110, 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600')">Add to Cart</button>
+                </div>
+
+
+                <!--row 2-->
+
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="image5.jpg" alt="Air Max 2">
+                    </div>
+                    <h3>Air Max 270</h3>
+                    <div class="price">
+                        <span>$125.00</span>
+                        <div class="discount">%50</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Air Max 270', 125, 'image5.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="image6.jpg" alt="Jordan 1">
+                    </div>
+                    <h3>Jordan 1 Retro</h3>
+                    <div class="price">
+                        <span>$180.00</span>
+                        <div class="discount">%20</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Jordan 1 Retro', 180, 'image6.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="image7.jpg" alt="Blazer Mid">
+                    </div>
+                    <h3>Nike Blazer Mid</h3>
+                    <div class="price">
+                        <span>$95.00</span>
+                        <div class="discount">%25</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Blazer Mid', 95, 'image7.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="image8.jpg" alt="Dunk Low">
+                    </div>
+                    <h3>Nike Dunk Low</h3>
+                    <div class="price">
+                        <span>$120.00</span>
+                        <div class="discount">%15</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Dunk Low', 120, 'image8.jpg')">Add to Cart</button>
+                </div>
+
+
+                <!--row 3-->
+
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="image9.jpg" alt="Air Jordan 4">
+                    </div>
+                    <h3>Air Jordan 4</h3>
+                    <div class="price">
+                        <span>$210.00</span>
+                        <div class="discount">%10</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Air Jordan 4', 210, 'image9.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="pexels-paduret-9898476.jpg" alt="Nike Zoom">
+                    </div>
+                    <h3>Nike Zoom Fly</h3>
+                    <div class="price">
+                        <span>$160.00</span>
+                        <div class="discount">%35</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Zoom Fly', 160, 'pexels-paduret-9898476.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="shopping (1).webp" alt="Air Max 90">
+                    </div>
+                    <h3>Air Max 90</h3>
+                    <div class="price">
+                        <span>$130.00</span>
+                        <div class="discount">%40</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Air Max 90', 130, 'shopping (1).webp')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="shopping (2).webp" alt="Converse">
+                    </div>
+                    <h3>Converse Chuck 70</h3>
+                    <div class="price">
+                        <span>$85.00</span>
+                        <div class="discount">%20</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Converse Chuck 70', 85, 'shopping (2).webp')">Add to Cart</button>
+                </div>
+
+
+                <!--row 4-->
+
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="images (23).jpg" alt="Vans Old Skool">
+                    </div>
+                    <h3>Vans Old Skool</h3>
+                    <div class="price">
+                        <span>$75.00</span>
+                        <div class="discount">%15</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Vans Old Skool', 75, 'images (23).jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="download.webp" alt="Adidas Ultraboost">
+                    </div>
+                    <h3>Adidas Ultraboost</h3>
+                    <div class="price">
+                        <span>$190.00</span>
+                        <div class="discount">%30</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Adidas Ultraboost', 190, 'download.webp')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                            <img src="grailify-sCt51Xhlu4A-unsplash.jpg" alt="Puma RS-X">
+                    </div>
+                    <h3>Puma RS-X</h3>
+                    <div class="price">
+                        <span>$110.00</span>
+                        <div class="discount">%25</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Puma RS-X', 110, 'grailify-sCt51Xhlu4A-unsplash.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="1784031152234.jpg" alt="New Balance 550">
+                    </div>
+                    <h3>New Balance 550</h3>
+                    <div class="price">
+                        <span>$140.00</span>
+                        <div class="discount">%20</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('New Balance 550', 140, '1784031152234.jpg')">Add to Cart</button>
+                </div>
+
+
+                <!--row 5-->
+
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="shopping.webp" alt="Yeezy 350">
+                    </div>
+                    <h3>Yeezy Boost 350</h3>
+                    <div class="price">
+                        <span>$230.00</span>
+                        <div class="discount">%5</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Yeezy Boost 350', 230, 'shopping.webp')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="images22.jpg" alt="Nike Pegasus">
+                    </div>
+                    <h3>Nike Air Zoom Pegasus</h3>
+                    <div class="price">
+                        <span>$135.00</span>
+                        <div class="discount">%30</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Nike Air Zoom Pegasus', 135, 'images22.jpg')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Air Max Plus">
+                    </div>
+                    <h3>Air Max Plus</h3>
+                    <div class="price">
+                        <span>$170.00</span>
+                        <div class="discount">%20</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Air Max Plus', 170, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <div class="image-box">
+                        <img src="1784031196093.jpg" alt="Jordan 3">
+                    </div>
+                    <h3>Jordan 3 Retro</h3>
+                    <div class="price">
+                        <span>$200.00</span>
+                        <div class="discount">%10</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Jordan 3 Retro', 200, '1784031196093.jpg')">Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+
+        <script>
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            function addToCart(name, price, image) {
+                let item = cart.find(i => i.name === name);
+                if (item) {
+                    item.qty += 1;
+                } else {
+                    cart.push({ name, price, image, qty: 1 });
+                }
+                saveCart();
+            }
+
+            function saveCart() {
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+                
+                let cartDiv = document.getElementById('cartItems');
+                let totalDiv = document.getElementById('cartTotal');
+                
+                if (cart.length === 0) {
+                    cartDiv.innerHTML = "<p>Cart is empty</p>";
+                    totalDiv.innerHTML = "";
+                    return;
+                }
+                
+                let total = 0;
+                cartDiv.innerHTML = cart.map(item => {
+                    total += item.price * item.qty;
+                    return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price} x ${item.qty}</p>
+                            <button class="remove-item" onclick="removeItem('${item.name}')">Remove</button>
+                        </div>
+                    </div>`;
+                }).join('');
+                
+                totalDiv.innerHTML = `Total: $${total.toFixed(2)}`;
+            }
+
+            function removeItem(name) {
+                cart = cart.filter(i => i.name !== name);
+                saveCart();
+            }
+
+            function toggleCart() {
+                document.getElementById('cartSidebar').classList.toggle('active');
+                document.querySelector('.overlay').classList.toggle('active');
+            }
+
+            function checkout() {
+                if (cart.length === 0) return;
+                let message = "New Order:%0A" + cart.map(i => `${i.name} x${i.qty} - $${i.price * i.qty}`).join('%0A');
+                let total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+                message += `%0ATotal: $${total.toFixed(2)}`;
+                window.open(`https://wa.me/234XXXXXXXXXX?text=${message}`, '_blank'); // Replace with your WhatsApp number
+                cart = [];
+                saveCart();
+                toggleCart();
+            }
+
+            // Load cart on page load
+            updateCartUI();
+        </script>
+       
+    </body>
+</html>
